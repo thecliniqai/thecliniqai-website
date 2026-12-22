@@ -92,8 +92,13 @@ export default async function handler(req: any, res: any) {
     page: clean(raw.page, 200),
   };
 
-  if (!lead.name || !/^[0-9+\s-]{10,20}$/.test(lead.phone)) return done(400, { ok: false, error: 'invalid' });
-  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return done(400, { ok: false, error: 'invalid_email' });
+  // Indian mobile: 10 digits starting 6-9. Accept +91 / 91 / 0 prefixes, spaces and dashes.
+  let digits = lead.phone.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  if (lead.name.length < 2 || !/^[6-9]\d{9}$/.test(digits)) return done(400, { ok: false, error: 'invalid' });
+  lead.phone = `+91${digits}`;
+  if (lead.email && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(lead.email)) return done(400, { ok: false, error: 'invalid_email' });
   if (raw.consent !== 'yes') return done(400, { ok: false, error: 'consent_required' });
 
   if (!process.env.ZOHO_CLIENT_ID || !process.env.ZOHO_CLIENT_SECRET || !process.env.ZOHO_REFRESH_TOKEN) {
