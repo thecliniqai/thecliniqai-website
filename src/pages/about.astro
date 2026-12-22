@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { Stethoscope, Lock, Flag, ArrowRight } from '@lucide/astro';
+import { site, addressOneLine, brandLine, primaryCta } from '../site.config';
+const principles = [
+  { icon: Stethoscope, title: 'The doctor is always in charge', text: 'Smart Assist suggests from your own past consults. Every diagnosis and prescription is the doctor’s decision, and nothing is sent without the doctor’s approval.' },
+  { icon: Lock, title: 'Patient data is never for sale', text: 'Each clinic’s data is kept separate, stored in India, and never sold, shared or used to train outside AI models.' },
+  { icon: Flag, title: 'Built for Indian clinics', text: 'WhatsApp-first patient messages, an Indian drug database, UPI collections, and pricing that suits an independent practice.' },
+];
+---
+<Base title="About us" description={`Why we built ${site.name}: calm, affordable clinic software for independent doctors in India. ${brandLine}`} path="/about">
+  <PageHero eyebrow="About us" title="Built for the doctors who look after India every day." lede={`${site.name} is clinic software for solo doctors, family physicians and independent clinics across India.`} />
+
+  <section class="section-tight">
+    <div class="container-narrow prose">
+      <h2 data-reveal>Why we started</h2>
+      <p data-reveal>Most outpatient care in India happens in neighbourhood clinics and independent practices. Yet their doctors have had to choose between paper registers and hospital software that charges for every doctor and takes weeks to learn.</p>
+      <p data-reveal>A busy OPD doctor spends hours on handwritten prescriptions, flipping through files, and answering patients on a personal WhatsApp number, while the front desk juggles walk-ins and phone calls.</p>
+      <p data-reveal>We built {site.name} to give independent doctors a calm, simple, digital clinic: quick to learn, fair to pay for, and built around how Indian clinics really work.</p>
+    </div>
+  </section>
+
+  <section class="section-tight bg-white">
+    <div class="container">
+      <header class="section-head center" data-reveal>
+        <p class="eyebrow">What we believe</p>
+        <h2>Three promises we build by.</h2>
+      </header>
+      <ul class="principles" data-stagger>
+        {principles.map(({ icon: Icon, title, text }) => (
+          <li class="card" data-reveal>
+            <span class="icon-tile teal"><Icon aria-hidden="true" /></span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container-narrow prose">
+      <h2 data-reveal>Company information</h2>
+      <p data-reveal><strong>{brandLine}</strong></p>
+      <table data-reveal>
+        <tbody>
+          <tr><th scope="row">Legal entity</th><td>{site.company.legalName}</td></tr>
+          <tr><th scope="row">Brand and product</th><td>{site.company.brand}</td></tr>
+          <tr><th scope="row">Website</th><td><a href={site.url}>{site.url.replace('https://', '')}</a></td></tr>
+          <tr><th scope="row">GSTIN</th><td>{site.company.gstin}</td></tr>
+          <tr><th scope="row">Registered office</th><td>{addressOneLine}</td></tr>
+          <tr><th scope="row">Support</th><td><a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a> · <a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a></td></tr>
+          <tr><th scope="row">Grievance Officer</th><td>{site.contact.grievanceOfficer} · <a href={`mailto:${site.contact.grievanceEmail}`}>{site.contact.grievanceEmail}</a></td></tr>
+        </tbody>
+      </table>
+      <div class="cta" data-reveal>
+        <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}<ArrowRight class="arrow" aria-hidden="true" /></a>
+        <a class="btn btn-secondary" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .principles { list-style: none; display: grid; gap: 1rem; }
+  .principles li { padding: 1.5rem; }
+  .principles h3 { font-size: 1.125rem; margin: 1rem 0 .4rem; }
+  .principles p { font-size: .9375rem; }
+  @media (min-width: 860px) { .principles { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .prose h2:first-child { margin-top: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+</style>

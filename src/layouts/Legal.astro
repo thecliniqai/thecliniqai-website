@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, addressOneLine, brandLine } from '../site.config';
+interface Props { title: string; description: string; path: string; updated: string; lede?: string }
+const { title, description, path, updated, lede } = Astro.props;
+---
+<Base title={title} description={description} path={path}>
+  <PageHero eyebrow="Legal" title={title} lede={lede} meta={`Last updated ${updated} · ${site.company.legalName}`} />
+  <div class="section-tight">
+    <article class="container-narrow prose">
+      <slot />
+      <h2 id="contact">Contact and grievances</h2>
+      <p>{brandLine}</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">Customer support</th><td><a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a> · <a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a></td></tr>
+          <tr><th scope="row">Grievance Officer</th><td>{site.contact.grievanceOfficer} · <a href={`mailto:${site.contact.grievanceEmail}`}>{site.contact.grievanceEmail}</a></td></tr>
+          <tr><th scope="row">Registered office</th><td>{addressOneLine}</td></tr>
+          <tr><th scope="row">GSTIN</th><td>{site.company.gstin}</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, priceLabel } from '../site.config';
+const p = site.pricing;
+---
+<Legal
+  title="Refunds and cancellation"
+  description={`How the ${site.name} free trial, AutoPay, cancellation and refunds work.`}
+  path="/refunds"
+  updated="22 December 2026"
+  lede="Simple rules: cancel anytime, keep access to the end of what you paid for."
+>
+  <h2 id="trial">Free trial</h2>
+  <ul>
+    <li>Every new clinic gets a {p.trialDays}-day free trial.</li>
+    <li>To start, the owner sets up UPI AutoPay or a card mandate. This includes a ₹{p.mandateCheck} verification charge, which is refunded automatically.</li>
+    <li>Nothing else is charged during the trial. Cancel before it ends and you pay nothing.</li>
+  </ul>
+
+  <h2 id="billing">Monthly billing</h2>
+  <p>When the trial ends, {priceLabel} + 18% GST is collected each month through your mandate. You receive a GST invoice for every payment.</p>
+
+  <h2 id="cancel">Cancelling</h2>
+  <ul>
+    <li>The clinic owner can cancel at any time from the billing settings, or by writing to <a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a>.</li>
+    <li>Your access continues until the end of the period you have already paid for. No further payments are collected.</li>
+    <li>Before your account closes, you can download all your clinic’s data.</li>
+  </ul>
+
+  <h2 id="refunds">Refunds</h2>
+  <ul>
+    <li>We do not refund part months. When you cancel, you keep access until the end of the paid period instead.</li>
+    <li>If you were charged by mistake, for example twice for the same month, write to us and we will refund the extra amount to the original payment method once we have confirmed it.</li>
+  </ul>
+
+  <h2 id="delivery">Delivery</h2>
+  <p>{site.name} is online software. Nothing is shipped. Access is available as soon as your account is set up.</p>
+</Legal>

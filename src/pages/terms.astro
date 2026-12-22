@@ -1,0 +1,62 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, priceLabel, priceInclGstLabel } from '../site.config';
+const p = site.pricing;
+---
+<Legal
+  title="Terms of service"
+  description={`The terms for using ${site.name}, including the subscription, free trial, billing and cancellation.`}
+  path="/terms"
+  updated="22 December 2026"
+  lede={`The agreement between your clinic and ${site.company.legalName} for using ${site.name}.`}
+>
+  <div class="callout">
+    <p><strong>Important:</strong> {site.name} is administrative software for clinics. We are not a healthcare provider and do not practise medicine. Every diagnosis, treatment and prescription is the decision of the licensed doctor.</p>
+  </div>
+
+  <h2 id="acceptance">1. Agreement</h2>
+  <p>These terms are an agreement between you (the clinic, doctor or user) and {site.company.legalName}. By creating a clinic account, starting a free trial or using {site.name}, you agree to them. The person who creates the account confirms they are authorised to accept these terms for the clinic.</p>
+
+  <h2 id="service">2. The service</h2>
+  <p>{site.name} is cloud software for independent clinics in India. It includes appointments, walk-ins and queues, patient records, prescriptions, Smart Assist, lab reports, referrals, billing and collections, and WhatsApp messages to patients. Features may improve over time. Products shown as “coming soon”, such as the AI Receptionist, are not part of the service until we launch them.</p>
+
+  <h2 id="plan">3. Plan, free trial and billing</h2>
+  <ul>
+    <li><strong>Price:</strong> {priceLabel} per clinic per month, plus 18% GST ({priceInclGstLabel} in total). This includes unlimited staff logins and no limit on patients or records. We bill monthly; there is no annual plan at present.</li>
+    <li><strong>Free trial:</strong> new clinics get a {p.trialDays}-day free trial. To start it, the owner sets up a UPI AutoPay or card mandate. This includes a ₹{p.mandateCheck} verification charge, which is refunded. Nothing else is charged during the trial.</li>
+    <li><strong>When the trial ends:</strong> the first monthly payment is collected automatically, unless you cancel before the trial ends. After that, payment is collected each month through the same mandate.</li>
+    <li><strong>Invoices:</strong> we issue a GST invoice for every payment.</li>
+    <li><strong>Failed payments:</strong> if a payment fails, we give you a grace period and a payment page to pay another way. We will warn you before limiting access to an account.</li>
+    <li><strong>Price changes:</strong> we will tell the clinic owner in advance before any price change takes effect.</li>
+  </ul>
+
+  <h2 id="cancellation">4. Cancellation</h2>
+  <p>The clinic owner can cancel at any time, during or after the trial, from the billing settings. If you cancel during the trial, you are not charged. If you cancel after a payment, access continues until the end of the period you have paid for, and there is no refund for a part month. See <a href="/refunds">refunds and cancellation</a>.</p>
+
+  <h2 id="responsibilities">5. Your responsibilities</h2>
+  <ul>
+    <li>Doctors who prescribe hold a valid registration with the National Medical Commission or a State Medical Council.</li>
+    <li>The doctor reviews and approves every prescription and clinical note. Smart Assist suggestions and allergy warnings are aids only and do not replace clinical judgement.</li>
+    <li>The clinic obtains patient consent for the information it records and the messages it sends, and respects patients’ requests to stop messages.</li>
+    <li>Users keep their login details safe and give staff only the access their role needs.</li>
+    <li>You do not use the service for spam, unlawful purposes, or to harm others.</li>
+  </ul>
+
+  <h2 id="whatsapp">6. WhatsApp messages</h2>
+  <p>Patient messages are sent through the WhatsApp Business Platform, using Meta and its authorised providers. Messages are transactional, not marketing. Delivery depends on third-party networks, and we are not responsible for delays or outages outside our control.</p>
+
+  <h2 id="data">7. Your data</h2>
+  <p>The clinic owns its data. We process it only to provide the service, as described in our <a href="/privacy">privacy policy</a>. The owner can download all clinic data at any time. We do not sell clinic or patient data.</p>
+
+  <h2 id="ip">8. Our software</h2>
+  <p>The software, website, brand and design belong to {site.company.legalName}. We give you a limited, non-exclusive, non-transferable right to use the service while your trial or subscription is active.</p>
+
+  <h2 id="liability">9. Warranties and liability</h2>
+  <p>We work hard to keep the service available and accurate, but it is provided “as is”. To the extent the law allows, we are not liable for clinical decisions, treatment outcomes, or indirect or consequential losses. Our total liability is limited to the subscription fees the clinic paid in the 12 months before the event that gave rise to the claim.</p>
+
+  <h2 id="termination">10. Suspension and termination</h2>
+  <p>Either party may end the agreement. We may suspend an account that breaks these terms, misuses messaging, or does not maintain valid medical registration. When an account ends, the owner will have a reasonable opportunity to download the clinic’s data.</p>
+
+  <h2 id="law">11. Governing law</h2>
+  <p>These terms are governed by the laws of India. The courts of Pune, Maharashtra have exclusive jurisdiction.</p>
+</Legal>

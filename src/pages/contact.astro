@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { Mail, Phone, Scale, MapPin, Clock } from '@lucide/astro';
+import { site, addressOneLine, brandLine } from '../site.config';
+---
+<Base title="Contact us" description={`Book a demo, join the AI Receptionist waitlist or ask us anything. Email ${site.contact.supportEmail} or call ${site.contact.phone}. ${brandLine}`} path="/contact">
+  <PageHero eyebrow="Contact us" title="Talk to a real person about your clinic." lede="Book a demo, ask about pricing, or get help with your account. We reply within one working day." />
+
+  <section class="section-tight">
+    <div class="container grid">
+      <div class="panel card" id="enquiry" data-reveal>
+        <h2>Send us a message</h2>
+        <p class="sub">We’ll call you on WhatsApp or phone at a time that suits you.</p>
+        <p class="err" data-error hidden>Sorry, your message didn’t go through. Please try again, or email us directly.</p>
+        <LeadForm />
+      </div>
+
+      <aside class="side" data-stagger>
+        <div class="item" data-reveal><span class="icon-tile"><Mail aria-hidden="true" /></span><div><h3>Email</h3><p><a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a></p></div></div>
+        <div class="item" data-reveal><span class="icon-tile"><Phone aria-hidden="true" /></span><div><h3>Phone and WhatsApp</h3><p><a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a></p></div></div>
+        <div class="item" data-reveal><span class="icon-tile"><Clock aria-hidden="true" /></span><div><h3>Reply time</h3><p>Within one working day</p></div></div>
+        <div class="item" data-reveal><span class="icon-tile teal"><Scale aria-hidden="true" /></span><div><h3>Grievance Officer</h3><p>{site.contact.grievanceOfficer} · <a href={`mailto:${site.contact.grievanceEmail}`}>{site.contact.grievanceEmail}</a></p><p class="small">For privacy requests and complaints. See <a href="/data-deletion">data deletion</a>.</p></div></div>
+        <div class="item" data-reveal><span class="icon-tile teal"><MapPin aria-hidden="true" /></span><div><h3>Registered office</h3><p>{site.company.legalName}<br />{addressOneLine}</p><p class="small">GSTIN {site.company.gstin}</p></div></div>
+        <p class="brand" data-reveal>{brandLine}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; gap: 2rem; align-items: start; }
+  .panel { padding: clamp(1.25rem, 4vw, 2.25rem); scroll-margin-top: calc(var(--header-h) + 16px); }
+  .panel h2 { font-size: 1.5rem; }
+  .sub { margin: .4rem 0 1.5rem; }
+  .err { background: #fff5f4; border: 1px solid #f5c2bd; color: var(--red-700); padding: .8rem 1rem; border-radius: 12px; }
+  .side { display: grid; gap: 1.25rem; }
+  .item { display: flex; gap: 1rem; align-items: flex-start; }
+  .item h3 { font-size: 1rem; margin-bottom: .15rem; }
+  .item p { font-size: .9375rem; margin: 0; }
+  .small { color: var(--text-muted); font-size: .875rem !important; margin-top: .25rem !important; }
+  .brand { font-size: .9375rem; color: var(--navy-900); font-weight: 600; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1.5fr 1fr; gap: 4rem; } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('error')) document.querySelector<HTMLElement>('[data-error]')!.hidden = false;
+</script>

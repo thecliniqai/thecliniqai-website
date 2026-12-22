@@ -1,0 +1,83 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+const c = site.contact;
+---
+<Legal
+  title="Privacy policy"
+  description={`How ${site.company.legalName} collects, uses, stores and protects personal data for ${site.name}.`}
+  path="/privacy"
+  updated="22 December 2026"
+  lede="How we collect, use, store and protect information about clinics, their staff and their patients."
+>
+  <div class="callout">
+    <p><strong>In short:</strong> clinics own their data. We store it in {site.company.hosting}, keep each clinic’s data separate, use it only to run the service, and never sell it or share it for advertising.</p>
+  </div>
+
+  <h2 id="roles">1. Who we are and our role</h2>
+  <p>{site.name} is clinic management software operated by {site.company.legalName} (“we”, “us”).</p>
+  <ul>
+    <li><strong>Clinics and doctors</strong> use {site.name} to run their practice. The clinic decides what patient information to record and why, and is responsible for having a lawful basis and any consent needed. Under the Digital Personal Data Protection Act, 2023 (DPDP Act), the clinic is the Data Fiduciary for its patients’ data.</li>
+    <li><strong>We</strong> process patient information only on the clinic’s behalf and on its instructions, as a Data Processor. For clinic account and billing details, and for enquiries made on this website, we are the Data Fiduciary.</li>
+  </ul>
+
+  <h2 id="data">2. Information we process</h2>
+  <ul>
+    <li><strong>Clinic and staff accounts:</strong> names, roles, medical registration number, clinic name and address, email, phone number, and subscription and billing details.</li>
+    <li><strong>Patient registration:</strong> name, age, gender, mobile number, appointment details and visit reason, as recorded by the clinic.</li>
+    <li><strong>Clinical records written by the doctor:</strong> complaints, vitals, examination findings, diagnoses, prescriptions, lab orders and reports, referrals and follow-ups.</li>
+    <li><strong>Patient consent records:</strong> what the patient agreed to, and when.</li>
+    <li><strong>Messages:</strong> delivery status and timestamps for messages sent to patients on the clinic’s behalf.</li>
+    <li><strong>Security logs:</strong> sign-ins and sensitive actions, to keep accounts safe.</li>
+  </ul>
+
+  <h2 id="use">3. How we use it</h2>
+  <ul>
+    <li>To let clinics manage appointments, walk-ins and queues, write consult notes, and issue prescriptions approved by the doctor.</li>
+    <li>To send patients the clinic’s messages, such as appointment confirmations, reminders and secure links to their documents.</li>
+    <li>To provide Smart Assist, which suggests from the clinic’s own past consults. It runs within the clinic’s own data and does not send patient data to any outside AI model.</li>
+    <li>To bill the clinic’s subscription and issue GST invoices.</li>
+    <li>To secure the service, prevent misuse and keep it running.</li>
+  </ul>
+  <p>We do not sell personal data, and we do not use patient data for advertising.</p>
+
+  <h2 id="whatsapp">4. WhatsApp messages and patient consent</h2>
+  <ul>
+    <li>Messages to patients are sent through the WhatsApp Business Platform, via Meta and its authorised providers.</li>
+    <li>Clinics must get the patient’s consent before sending business-initiated messages. Consent can be recorded at registration in {site.name}.</li>
+    <li>Messages are transactional: booking confirmations, reminders, follow-ups, vaccine and balance reminders, and links to prescriptions, receipts, lab reports and other documents.</li>
+    <li>Patients can stop messages at any time by replying <strong>STOP</strong> in the chat, by asking the clinic, or by writing to us (see <a href="/data-deletion">data deletion</a>). Clinics must respect opt-outs.</li>
+    <li>Documents are shared by secure links that expire. Patients do not need an app or a login.</li>
+  </ul>
+
+  <h2 id="security">5. Where data is stored and how it is protected</h2>
+  <ul>
+    <li><strong>Location:</strong> clinic and patient data is stored in {site.company.hosting}.</li>
+    <li><strong>Separation:</strong> each clinic’s data is isolated from every other clinic’s.</li>
+    <li><strong>Encryption:</strong> data is encrypted in transit (HTTPS) and at rest.</li>
+    <li><strong>Access:</strong> role-based permissions for owner, admin, doctor, receptionist and nurse, password confirmation before sensitive actions, and two-step sign-in for our platform administrators.</li>
+  </ul>
+
+  <h2 id="processors">6. Service providers we use</h2>
+  <p>We use trusted providers to run the service, under contracts that require them to protect the data. These include cloud hosting in India, the WhatsApp Business Platform (Meta and its authorised providers), our payment partner for UPI AutoPay and card mandates, our email provider, and our CRM for website enquiries (see section 7).</p>
+
+  <h2 id="website-enquiries">7. Enquiries made on this website</h2>
+  <p>When you book a demo, join a waitlist or contact us through this website, we collect your name, mobile number and, if you give them, your clinic name, email, city and message, together with a record of your consent.</p>
+  <ul>
+    <li><strong>Why:</strong> only to reply to you, arrange a demo and tell you about {site.name}.</li>
+    <li><strong>Where:</strong> stored in Zoho CRM. Emails we send you are delivered by our email provider, Resend, which processes data outside India.</li>
+    <li><strong>How long:</strong> until you ask us to delete it, or until we no longer need it for this purpose.</li>
+    <li><strong>Your choice:</strong> you can withdraw consent at any time by writing to <a href={`mailto:${c.supportEmail}`}>{c.supportEmail}</a>.</li>
+  </ul>
+  <p>This website does not use analytics or advertising cookies.</p>
+
+  <h2 id="retention">8. How long we keep data</h2>
+  <p>We keep clinic data for as long as the clinic’s account is active. Doctors must keep medical records for the period required by the National Medical Commission and other Indian law (generally at least 3 years). So when a patient asks for deletion, their contact details and messaging permissions are removed, but clinical records the doctor must keep stay archived under the clinic’s control.</p>
+  <p>When a clinic closes its account, the owner can first download all clinic data. We then delete or anonymise it within a reasonable period, except where the law requires us to keep it.</p>
+
+  <h2 id="rights">9. Your rights</h2>
+  <p>Under the DPDP Act you can ask to access, correct or erase your personal data, withdraw consent, nominate someone to act for you, and raise a grievance. Patients should usually contact their clinic first, as the clinic controls their records. You can also write to our Grievance Officer, {c.grievanceOfficer}, at <a href={`mailto:${c.grievanceEmail}`}>{c.grievanceEmail}</a>. We acknowledge requests within 48 hours and resolve them within 30 days. If you are not satisfied, you may complain to the Data Protection Board of India.</p>
+
+  <h2 id="changes">10. Changes to this policy</h2>
+  <p>If we change this policy, we will post the new version here and tell clinic owners about significant changes. If we launch new features that use data differently, such as the planned AI Receptionist, we will update this policy before they go live.</p>
+</Legal>

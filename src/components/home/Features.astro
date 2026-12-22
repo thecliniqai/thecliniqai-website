@@ -1,0 +1,54 @@
+---
+import { LayoutDashboard, FolderHeart, Pill, FlaskConical, Wallet, Send, UserCog, Smartphone, Download } from '@lucide/astro';
+const features = [
+  { icon: LayoutDashboard, title: 'Appointments and walk-ins', text: 'Booking, walk-ins, waitlist and the queue together on the Today board.' },
+  { icon: FolderHeart, title: 'Patient records', text: 'Searchable history, chronic diagnoses, allergy flags, vitals trends and uploaded documents.' },
+  { icon: Pill, title: 'Prescriptions', text: 'Indian drug database, frequent-Rx favourites and a letterhead PDF in A4 or A5.' },
+  { icon: FlaskConical, title: 'Lab reports', text: 'Lab orders, uploaded reports and reference ranges, shared with the patient by secure link.' },
+  { icon: Wallet, title: 'Billing and collections', text: 'Cash, UPI and card, balances due, receipts and a daily and periodic register.' },
+  { icon: Send, title: 'Referrals', text: 'Refer a patient to a specialist or lab, with the details they need.' },
+  { icon: UserCog, title: 'Roles and permissions', text: 'Owner, admin, doctor, receptionist and nurse each see only what they need. Password check before sensitive actions.' },
+  { icon: Smartphone, title: 'Works on any device', text: 'Phone, tablet, laptop or desktop. Install it like an app.' },
+  { icon: Download, title: 'Your data, always', text: 'The owner can download all clinic data anytime, plus a medical summary for any patient.' },
+];
+---
+
+<section class="section" id="features">
+  <div class="container">
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow">Everything included</p>
+      <h2>All of your clinic, in one place.</h2>
+      <p>Every feature is in the one plan. No tiers, no locked modules.</p>
+    </header>
+    <ul class="grid" data-stagger>
+      {features.map(({ icon: Icon, title, text }) => (
+        <li class="card f" data-reveal>
+          <span class="icon-tile"><Icon aria-hidden="true" /></span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { list-style: none; display: grid; gap: 1rem; }
+  .f { padding: 1rem; display: block; transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out), border-color .3s; }
+  .f:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--blue-100); }
+  .f h3 { font-size: 1rem; margin: .75rem 0 .25rem; }
+  .f p { font-size: .875rem; line-height: 1.5; }
+  .grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .f .icon-tile { width: 38px; height: 38px; }
+  .f .icon-tile { transition: transform .5s var(--ease-spring), background-color .3s, color .3s; }
+  .f:hover .icon-tile { transform: rotate(-6deg) scale(1.08); background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .f { padding: 1.5rem; }
+    .f h3 { font-size: 1.0625rem; margin: 1rem 0 .35rem; }
+    .f p { font-size: .9375rem; }
+    .f .icon-tile { width: 44px; height: 44px; }
+    .grid { gap: 1rem; }
+  }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+</style>

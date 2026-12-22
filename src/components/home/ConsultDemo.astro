@@ -1,0 +1,291 @@
+---
+/**
+ * Animated, illustrative consult screen for the hero.
+ * Plays a short timeline: suggestions → diagnosis → shorthand typed → Rx builds
+ * → follow-up suggested → sent. Pauses off-screen; static final state for
+ * reduced-motion users. All data is fictional.
+ */
+import { Sparkles, TriangleAlert, CornerDownLeft, CalendarCheck, Send, Check, HeartPulse, Activity, Scale } from '@lucide/astro';
+---
+
+<figure class="consult" data-consult aria-label="Illustration: a doctor’s consult screen. Smart Assist suggests complaints and a diagnosis, the doctor types the shorthand “pcm 500 tds”, the prescription line fills in, a follow-up date is suggested, and the prescription is sent to the patient on WhatsApp.">
+  <div class="window" aria-hidden="true">
+    <div class="top">
+      <div class="who">
+        <span class="avatar">RK</span>
+        <div>
+          <strong>Ravi Kulkarni</strong>
+          <span class="meta">42 M · Visit #6</span>
+        </div>
+      </div>
+      <span class="allergy"><TriangleAlert /> Allergy: Sulfa drugs</span>
+    </div>
+
+    <div class="snapshot">
+      <div class="vital">
+        <HeartPulse /><span class="lbl">BP</span><b>128/82</b>
+        <svg class="spark" viewBox="0 0 48 16"><polyline points="0,12 10,9 20,10 30,6 40,7 48,5" /></svg>
+      </div>
+      <div class="vital">
+        <Activity /><span class="lbl">Temp</span><b>100.4°F</b>
+      </div>
+      <div class="vital">
+        <Scale /><span class="lbl">Wt</span><b>74 kg</b>
+        <svg class="spark" viewBox="0 0 48 16"><polyline points="0,6 12,7 24,6 36,8 48,8" /></svg>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label"><span>Complaints</span><span class="sa"><Sparkles /> Your most used</span></div>
+      <div class="chips">
+        <span class="chip" data-at="1" data-sel="2">Fever · 3 days</span>
+        <span class="chip" data-at="1" data-sel="2">Body ache</span>
+        <span class="chip" data-at="1">Sore throat</span>
+        <span class="chip" data-at="1">Headache</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label"><span>Diagnosis</span></div>
+      <div class="dx" data-at="3" data-sel="3">
+        <span>Viral fever</span><code>ICD-10 B34.9</code>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label"><span>Prescription</span></div>
+      <div class="cmd">
+        <span class="prompt">℞</span>
+        <span class="typed" data-typed></span><span class="caret"></span>
+        <span class="enter"><CornerDownLeft /></span>
+      </div>
+      <ol class="rx">
+        <li data-at="5">
+          <div><b>Paracetamol 500 mg</b><span>Tablet · after food · 3 days</span></div>
+          <span class="dose">1 · 1 · 1</span>
+        </li>
+        <li data-at="7">
+          <div><b>Cetirizine 10 mg</b><span>Tablet · at bedtime · 5 days</span></div>
+          <span class="dose">0 · 0 · 1</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="foot">
+      <span class="fu" data-at="8"><CalendarCheck /> Follow-up suggested: <b>in 5 days</b></span>
+      <span class="send" data-press="9"><Send /> Sign &amp; send</span>
+    </div>
+  </div>
+
+  <div class="toast" data-at="10" aria-hidden="true">
+    <span class="tick"><Check /></span>
+    <div><b>Prescription sent</b><span>On WhatsApp · secure link</span></div>
+  </div>
+  <div class="badge" aria-hidden="true"><Sparkles /> Smart Assist</div>
+  <figcaption class="illustrative">Illustration with made-up patient data</figcaption>
+</figure>
+
+<style>
+  .consult { position: relative; margin: 0; padding: 1.5rem 0 0; }
+  .window {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 1rem;
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--text);
+    display: grid; gap: .85rem;
+  }
+  @media (min-width: 480px) { .window { padding: 1.25rem; font-size: .875rem; } }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .who { display: flex; align-items: center; gap: .65rem; }
+  .who strong { display: block; color: var(--navy-900); font-family: var(--font-head); font-size: 1rem; }
+  .meta { font-size: .75rem; color: var(--text-muted); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--blue-600), var(--teal-600)); color: #fff;
+    font-weight: 700; font-size: .8125rem; font-family: var(--font-head);
+  }
+  .allergy {
+    display: inline-flex; align-items: center; gap: .35rem;
+    background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-200);
+    padding: .3rem .6rem; border-radius: 999px; font-weight: 600; font-size: .75rem;
+  }
+  .allergy :global(svg) { width: 14px; height: 14px; }
+
+  .snapshot { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .vital {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .35rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .5rem .6rem;
+  }
+  .vital :global(svg:not(.spark)) { width: 14px; height: 14px; color: var(--teal-600); }
+  .vital .lbl { font-size: .6875rem; color: var(--text-muted); }
+  .vital b { grid-column: 1 / -1; color: var(--navy-900); font-size: .875rem; font-family: var(--font-head); }
+  .spark { grid-column: 1 / -1; width: 100%; height: 12px; margin-top: 2px; }
+  .spark polyline { fill: none; stroke: var(--blue-600); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+  @media (max-width: 400px) { .spark { display: none; } }
+
+  .label { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .sa { display: inline-flex; gap: .3rem; align-items: center; color: var(--teal-700); text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .sa :global(svg) { width: 13px; height: 13px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 30px; }
+  .chip {
+    padding: .3rem .65rem; border-radius: 999px; border: 1px dashed var(--border-strong);
+    background: var(--white); color: var(--navy-900); font-weight: 500; font-size: .8125rem;
+    transition: background-color .35s var(--ease-out), border-color .35s, color .35s, opacity .5s var(--ease-out), transform .5s var(--ease-spring);
+  }
+  .chip.sel { background: var(--blue-600); border: 1px solid var(--blue-600); color: #fff; }
+
+  .dx {
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+    padding: .6rem .75rem; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--navy-900); font-weight: 600;
+    transition: all .45s var(--ease-out);
+  }
+  .dx code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .75rem; color: var(--text-muted); font-weight: 500; }
+  .dx.sel { border-color: var(--teal-400); background: var(--teal-50); box-shadow: 0 0 0 3px rgb(60 201 180 / .15); }
+
+  .cmd {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .6rem .75rem; border-radius: 12px; border: 1.5px solid var(--blue-200);
+    background: var(--white); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy-900);
+    box-shadow: 0 0 0 4px var(--blue-50);
+  }
+  .prompt { color: var(--blue-600); font-weight: 700; font-family: var(--font-head); }
+  .typed { white-space: pre; }
+  .caret { width: 2px; height: 1.1em; background: var(--blue-600); animation: blink 1s steps(1) infinite; }
+  .enter { margin-left: auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); color: var(--text-muted); transition: background-color .2s, color .2s; }
+  .enter :global(svg) { width: 14px; height: 14px; }
+  .enter.hit { background: var(--blue-600); color: #fff; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .rx { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .4rem; }
+  .rx li {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+    padding: .55rem .75rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  }
+  .rx b { display: block; color: var(--navy-900); }
+  .rx span { font-size: .75rem; color: var(--text-muted); }
+  .rx .dose {
+    font-family: var(--font-head); font-weight: 800; font-size: 1rem; color: var(--navy-900);
+    letter-spacing: .02em; white-space: nowrap;
+  }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding-top: .25rem; }
+  .fu { display: inline-flex; align-items: center; gap: .4rem; color: var(--teal-700); font-weight: 500; }
+  .fu :global(svg) { width: 16px; height: 16px; }
+  .fu b { color: var(--navy-900); }
+  .send {
+    display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .85rem; border-radius: 10px;
+    background: var(--blue-600); color: #fff; font-weight: 700; font-family: var(--font-head);
+    box-shadow: 0 6px 16px -8px rgb(36 107 206 / .8);
+    transition: transform .2s var(--ease-out), background-color .2s;
+  }
+  .send :global(svg) { width: 15px; height: 15px; }
+  .send.pressed { transform: scale(.94); background: var(--blue-700); }
+
+  /* timeline states */
+  [data-at] { opacity: 0; transform: translateY(6px) scale(.98); transition: opacity .5s var(--ease-out), transform .55s var(--ease-spring); }
+  [data-at].on { opacity: 1; transform: none; }
+
+  .toast {
+    position: absolute; left: -.5rem; bottom: 1.25rem;
+    display: flex; gap: .65rem; align-items: center;
+    background: var(--navy-900); color: #cfd8ea; border-radius: 14px; padding: .7rem 1rem .7rem .7rem;
+    box-shadow: var(--shadow-lg); font-size: .8125rem;
+  }
+  .toast b { display: block; color: #fff; font-family: var(--font-head); }
+  .tick { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--teal-600); color: #fff; }
+  .tick :global(svg) { width: 16px; height: 16px; stroke-width: 3; }
+  @media (min-width: 1100px) { .toast { left: -2.5rem; } }
+
+  .badge {
+    position: absolute; top: .25rem; right: 1rem;
+    display: inline-flex; gap: .4rem; align-items: center;
+    background: var(--white); border: 1px solid var(--teal-100); color: var(--teal-700);
+    padding: .4rem .8rem; border-radius: 999px; font-weight: 700; font-size: .8125rem; font-family: var(--font-head);
+    box-shadow: var(--shadow-md);
+    animation: float 6s ease-in-out infinite;
+  }
+  .badge :global(svg) { width: 15px; height: 15px; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+
+  figcaption { margin-top: .9rem; justify-content: flex-end; width: 100%; display: flex; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-at] { opacity: 1; transform: none; }
+    .caret { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-consult]');
+  if (root) {
+    const typed = root.querySelector<HTMLElement>('[data-typed]')!;
+    const enter = root.querySelector<HTMLElement>('.enter')!;
+    const ats = [...root.querySelectorAll<HTMLElement>('[data-at]')];
+    const sels = [...root.querySelectorAll<HTMLElement>('[data-sel]')];
+    const press = root.querySelector<HTMLElement>('[data-press]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const setStep = (n: number) => {
+      ats.forEach((el) => el.classList.toggle('on', Number(el.dataset.at) <= n));
+      sels.forEach((el) => el.classList.toggle('sel', Number(el.dataset.sel) <= n));
+    };
+
+    if (reduce) {
+      setStep(99);
+      typed.textContent = 'cetirizine 10 hs';
+    } else {
+      let visible = true;
+      let token = 0;
+      const sleep = (ms: number) =>
+        new Promise<void>((res) => {
+          const t0 = performance.now();
+          const tick = () => {
+            // Pause the clock while off-screen or tab hidden.
+            if (!visible || document.hidden) { requestAnimationFrame(tick); return; }
+            if (performance.now() - t0 >= ms) res(); else requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      const type = async (text: string, my: number) => {
+        typed.textContent = '';
+        for (const ch of text) {
+          if (my !== token) return;
+          typed.textContent += ch;
+          await sleep(70 + Math.random() * 60);
+        }
+        await sleep(350);
+        enter.classList.add('hit');
+        await sleep(220);
+        enter.classList.remove('hit');
+        typed.textContent = '';
+      };
+
+      const run = async () => {
+        const my = ++token;
+        while (my === token) {
+          setStep(0); typed.textContent = '';
+          await sleep(700);  setStep(1);
+          await sleep(1100); setStep(2);
+          await sleep(900);  setStep(3);
+          await sleep(900);  await type('pcm 500 tds', my); setStep(5);
+          await sleep(700);  await type('cetirizine 10 hs', my); setStep(7);
+          await sleep(900);  setStep(8);
+          await sleep(1100); press.classList.add('pressed');
+          await sleep(200);  press.classList.remove('pressed'); setStep(10);
+          await sleep(4200);
+        }
+      };
+
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.15 }).observe(root);
+      run();
+    }
+  }
+</script>
