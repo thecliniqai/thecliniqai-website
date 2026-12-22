@@ -1,0 +1,176 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, faqs } from '../site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path of this page, e.g. "/about". Used for canonical + OG url. */
+  path?: string;
+  /** Add FAQPage structured data (home page). */
+  faqSchema?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, path = Astro.url.pathname, faqSchema = false, noindex = false } = Astro.props;
+const canonical = new URL(path === '/' ? '/' : path.replace(/\.html$/, ''), site.url).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const ogImage = new URL('/og.png', site.url).href;
+
+const a = site.company.address;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
+    name: site.company.legalName,
+    alternateName: site.name,
+    url: site.url,
+    logo: `${site.url}/assets/android-chrome-512x512.png`,
+    email: site.contact.supportEmail,
+    telephone: site.contact.phoneE164,
+    taxID: site.company.gstin,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: a.lines.join(', '),
+      addressLocality: a.city,
+      addressRegion: a.region,
+      postalCode: a.postalCode,
+      addressCountry: a.countryCode,
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: site.contact.supportEmail,
+        telephone: site.contact.phoneE164,
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi', 'Marathi'],
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${site.url}/#software`,
+    name: site.name,
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Clinic management software',
+    operatingSystem: 'Web browser (installable on Android, iOS, Windows and macOS)',
+    description: site.description,
+    url: site.url,
+    provider: { '@id': `${site.url}/#organization` },
+    offers: {
+      '@type': 'Offer',
+      price: String(site.pricing.priceMonthly),
+      priceCurrency: site.pricing.currency,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(site.pricing.priceMonthly),
+        priceCurrency: site.pricing.currency,
+        valueAddedTaxIncluded: false,
+        unitText: 'MONTH',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+      },
+      description: `One clinic, unlimited staff logins. Plus 18% GST. ${site.pricing.trialDays}-day free trial.`,
+    },
+  },
+];
+if (faqSchema) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${site.url}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <meta name="theme-color" content="#0B1A42" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM summary" />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll reveal. Elements with [data-reveal] fade/rise in once.
+      // Children of [data-stagger] get an increasing delay.
+      const init = () => {
+        document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+          group.querySelectorAll<HTMLElement>(':scope > [data-reveal]').forEach((el, i) => {
+            el.style.setProperty('--i', String(i));
+          });
+        });
+        const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        els.forEach((el) => io.observe(el));
+      };
+      init();
+    </script>
+  </body>
+</html>

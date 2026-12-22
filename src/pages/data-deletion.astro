@@ -1,0 +1,38 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+const c = site.contact;
+const mail = `mailto:${c.grievanceEmail}?subject=${encodeURIComponent('Data deletion request')}&body=${encodeURIComponent('Full name:\nMobile number (used on WhatsApp):\nClinic you visited (if any):\nWhat should we delete or stop:\n')}`;
+---
+<Legal
+  title="Data deletion"
+  description={`How patients and clinics can ask ${site.company.legalName} to delete their data or stop WhatsApp messages from ${site.name}.`}
+  path="/data-deletion"
+  updated="22 December 2026"
+  lede="How to stop messages, or ask us to delete your personal data. No login needed."
+>
+  <h2 id="stop">Stop WhatsApp messages</h2>
+  <p>If you are a patient and want to stop messages from a clinic that uses {site.name}, reply <strong>STOP</strong> in that WhatsApp chat. Your number is marked as opted out and automated messages from that clinic stop.</p>
+
+  <h2 id="request">Ask us to delete your data</h2>
+  <p>Email our Grievance Officer at <a href={`mailto:${c.grievanceEmail}`}>{c.grievanceEmail}</a> with the subject “Data deletion request”, and include:</p>
+  <ol>
+    <li>Your full name</li>
+    <li>The mobile number you use on WhatsApp</li>
+    <li>The clinic you visited, if you are a patient</li>
+  </ol>
+  <p><a class="btn btn-primary" href={mail}>Write a deletion request</a></p>
+  <p>Clinic owners who want to close their clinic account and delete its data can write to <a href={`mailto:${c.supportEmail}`}>{c.supportEmail}</a> from the owner’s registered email. You can download all clinic data first.</p>
+
+  <h2 id="after">What happens next</h2>
+  <ul>
+    <li><strong>Within 48 hours:</strong> we acknowledge your request.</li>
+    <li><strong>Verification:</strong> we check that the request comes from the owner of the number or account, to prevent fraudulent deletions.</li>
+    <li><strong>Within 30 days of verification:</strong> we remove your contact details from messaging, revoke any active sessions, and delete the personal data we are not required to keep. We then confirm by email.</li>
+  </ul>
+
+  <h2 id="medical-records">Medical records the law requires</h2>
+  <p>Doctors must keep medical records for the period required by the National Medical Commission and other Indian law (generally at least 3 years). Clinical records that your doctor must keep stay archived under the clinic’s control. Your contact details and messaging permissions are still removed. For questions about your medical records, please also contact your clinic.</p>
+
+  <p>See also our <a href="/privacy">privacy policy</a>.</p>
+</Legal>

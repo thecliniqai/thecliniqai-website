@@ -1,0 +1,40 @@
+---
+import { Flag, MapPin, ShieldCheck, UsersRound } from '@lucide/astro';
+import { site } from '../../site.config';
+const items = [
+  { icon: Flag, title: 'Made in India', text: 'For Indian clinics' },
+  { icon: MapPin, title: 'Data stays in India', text: `Hosted in ${site.company.hostingCity}` },
+  { icon: ShieldCheck, title: 'Built for DPDP', text: 'Consent records and data export' },
+  { icon: UsersRound, title: 'No per-doctor fees', text: 'One price for the whole team' },
+];
+---
+
+<section class="trust" aria-label="Why clinics trust us">
+  <ul class="container" data-stagger>
+    {items.map(({ icon: Icon, title, text }) => (
+      <li data-reveal>
+        <span class="ic"><Icon aria-hidden="true" /></span>
+        <span><strong>{title}</strong><small>{text}</small></span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .trust { border-block: 1px solid var(--border); background: var(--white); }
+  ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; }
+  li { display: flex; gap: .75rem; align-items: center; padding: 1.25rem .5rem; }
+  .ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--teal-50); color: var(--teal-700); flex: none; }
+  .ic :global(svg) { width: 19px; height: 19px; }
+  strong { display: block; color: var(--navy-900); font-family: var(--font-head); font-size: .9375rem; line-height: 1.3; }
+  small { color: var(--text-muted); font-size: .8125rem; }
+  @media (min-width: 900px) {
+    ul { grid-template-columns: repeat(4, 1fr); }
+    li { padding: 1.6rem 1rem; justify-content: center; }
+    li + li { border-left: 1px solid var(--border); }
+  }
+  @media (max-width: 899px) {
+    li:nth-child(odd) { border-right: 1px solid var(--border); }
+    li:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  }
+</style>

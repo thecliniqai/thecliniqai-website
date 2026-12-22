@@ -1,0 +1,110 @@
+---
+import { Mail, Phone, MapPin } from '@lucide/astro';
+import { site, priceLabel, addressOneLine, brandLine } from '../site.config';
+
+const year = new Date().getFullYear();
+const cols = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'How it works', href: '/#how-it-works' },
+      { label: 'Smart Assist', href: '/#smart-assist' },
+      { label: 'Prescriptions', href: '/#prescription' },
+      { label: 'Features', href: '/#features' },
+      { label: `Pricing (${priceLabel}/mo)`, href: '/#pricing' },
+      { label: 'Security & privacy', href: '/#security' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About us', href: '/about' },
+      { label: 'Contact us', href: '/contact' },
+      { label: 'Book a demo', href: '/contact?topic=demo#enquiry' },
+      { label: 'FAQ', href: '/#faq' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Terms of service', href: '/terms' },
+      { label: 'Refunds & cancellation', href: '/refunds' },
+      { label: 'Data deletion', href: '/data-deletion' },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="about">
+        <a href="/" class="brand" aria-label="The CliniQ AI home">
+          <img src="/brand/cliniq-ai-horizontal-reversed.svg" alt="CliniQ AI" width="170" height="44" loading="lazy" />
+        </a>
+        <p>Clinic software for independent clinics in India. Made in Pune.</p>
+        <ul class="contact">
+          <li><Mail aria-hidden="true" /><a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a></li>
+          <li><Phone aria-hidden="true" /><a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a></li>
+          <li><MapPin aria-hidden="true" /><span>{site.company.address.lines[1]}, {site.company.address.city}</span></li>
+        </ul>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="bottom">
+      <p>
+        © {year} {site.company.legalName}. {brandLine}<br />
+        Registered office: {addressOneLine}. GSTIN {site.company.gstin}.
+      </p>
+      <p>
+        Grievance Officer: {site.contact.grievanceOfficer}, <a href={`mailto:${site.contact.grievanceEmail}`}>{site.contact.grievanceEmail}</a>.
+        {site.name} is an administrative tool for clinics and does not give clinical advice. The doctor reviews and approves everything.
+        WhatsApp is a trademark of its owner, used here only to describe how messages are delivered.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-950);
+    color: #b7c2d9;
+    padding: clamp(3.5rem, 7vw, 5rem) 0 2rem;
+    font-size: .9375rem;
+  }
+  .site-footer a { color: #dfe6f3; text-decoration: none; }
+  .site-footer a:hover { color: #fff; text-decoration: underline; }
+  .top { display: grid; gap: 2rem 1rem; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 899px) { nav a { font-size: .875rem; } }
+  .about { grid-column: 1 / -1; max-width: 26rem; }
+  .brand { display: inline-block; margin-bottom: 1rem; }
+  .brand img { width: 170px; height: auto; }
+  .contact { list-style: none; display: grid; gap: .6rem; margin-top: 1.25rem; }
+  .contact li { display: flex; gap: .6rem; align-items: center; }
+  .contact svg { width: 16px; height: 16px; color: var(--teal-400); flex: none; }
+  h2 {
+    color: #fff; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 1rem;
+  }
+  nav ul { list-style: none; display: grid; gap: .25rem; }
+  nav a { display: inline-block; padding: .3rem 0; min-height: 32px; }
+  .bottom {
+    margin-top: 3rem; padding-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / .1);
+    display: grid; gap: 1rem;
+    font-size: .8125rem; color: #9aa7c2; line-height: 1.6;
+  }
+  .bottom a { color: #dfe6f3; text-decoration: underline; }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
+    .about { grid-column: auto; }
+    .bottom { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+</style>

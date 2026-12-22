@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found" description="This page does not exist." path="/404" noindex>
+  <PageHero eyebrow="404" title="We couldn’t find that page." lede="It may have moved. Try the home page, or get in touch.">
+    <p style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap"><a class="btn btn-primary" href="/">Home</a><a class="btn btn-secondary" href="/contact">Contact us</a></p>
+  </PageHero>
+</Base>

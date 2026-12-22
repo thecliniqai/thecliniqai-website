@@ -1,0 +1,213 @@
+---
+import { Sparkles, Star, TriangleAlert, Keyboard, CalendarCheck, Activity, UserRoundSearch, CalendarClock, ShieldCheck } from '@lucide/astro';
+---
+
+<section class="sa section" id="smart-assist">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow teal-light"><Sparkles aria-hidden="true" /> Smart Assist · in every plan</p>
+      <h2>Help on every screen that learns how <em>you</em> practise.</h2>
+      <p>
+        Smart Assist learns from your own past consults and puts what you use most first. There is no outside AI model, and your patients’ data is never sent anywhere else.
+      </p>
+    </header>
+
+    <div class="bento" data-stagger data-spotlight>
+      <article class="tile wide" data-reveal>
+        <div class="txt">
+          <h3>Suggestions in your order</h3>
+          <p>Complaints, diagnoses with ICD codes and examination findings, sorted by what you pick most often.</p>
+        </div>
+        <div class="viz sugg" aria-hidden="true">
+          <span class="c" style="--d:0">Fever <i>used 412×</i></span>
+          <span class="c" style="--d:1">Cough <i>298×</i></span>
+          <span class="c" style="--d:2">Acidity <i>187×</i></span>
+          <span class="c" style="--d:3">Joint pain <i>140×</i></span>
+          <span class="c dx" style="--d:4">Acute pharyngitis <code>J02.9</code></span>
+          <span class="c dx" style="--d:5">Essential hypertension <code>I10</code></span>
+        </div>
+      </article>
+
+      <article class="tile wide" data-reveal>
+        <div class="txt">
+          <h3>Type the way you write</h3>
+          <p>The command bar understands the shorthand you already use. Type it, press Enter, and the line is filled in.</p>
+        </div>
+        <div class="viz kb" aria-hidden="true">
+          <div class="cmd"><Keyboard /><span>amox 500 <b>tds</b> 5d</span></div>
+          <div class="map">
+            <span><kbd>od</kbd> once a day</span>
+            <span><kbd>bd</kbd> twice a day</span>
+            <span><kbd>tds</kbd> 3 times a day</span>
+            <span><kbd>hs</kbd> at bedtime</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile" data-reveal>
+        <span class="ic"><Star /></span>
+        <h3>One-tap favourites</h3>
+        <p>Your frequent prescriptions, ready to add in one tap.</p>
+      </article>
+
+      <article class="tile warn" data-reveal>
+        <span class="ic amber"><TriangleAlert /></span>
+        <h3>Allergy warning</h3>
+        <p>A clear warning when a medicine matches an allergy on record.</p>
+      </article>
+
+      <article class="tile" data-reveal>
+        <span class="ic"><CalendarCheck /></span>
+        <h3>Follow-up suggested</h3>
+        <p>A follow-up date proposed from the diagnosis. Change it in one tap.</p>
+      </article>
+
+      <article class="tile" data-reveal>
+        <span class="ic"><Activity /></span>
+        <h3>Patient snapshot</h3>
+        <p>History and vitals trends at a glance, before you start.</p>
+      </article>
+
+      <article class="tile wide row" data-reveal>
+        <span class="ic"><UserRoundSearch /></span>
+        <div>
+          <h3>Duplicate-patient warning</h3>
+          <p>At registration, the front desk is told if this patient may already exist, so records stay clean.</p>
+        </div>
+      </article>
+
+      <article class="tile wide row" data-reveal>
+        <span class="ic"><CalendarClock /></span>
+        <div>
+          <h3>Best free slot</h3>
+          <p>When booking, the next good slots are suggested, so no one has to scan the calendar.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="swipe" aria-hidden="true">Swipe to see all 8 →</p>
+
+    <p class="assure" data-reveal>
+      <ShieldCheck aria-hidden="true" />
+      Smart Assist suggests. The doctor decides, and nothing is prescribed without the doctor’s approval.
+    </p>
+  </div>
+</section>
+
+<style>
+  .sa {
+    background: var(--navy-900);
+    color: #c3cde2;
+    overflow: hidden; isolation: isolate;
+  }
+  .glow {
+    position: absolute; inset: -20% -10% auto; height: 80%; z-index: -1;
+    background:
+      radial-gradient(40% 50% at 20% 20%, rgb(36 107 206 / .45), transparent 70%),
+      radial-gradient(35% 45% at 85% 10%, rgb(15 143 125 / .35), transparent 70%);
+    filter: blur(20px);
+  }
+  .sa h2 { color: #fff; }
+  .sa h2 em { font-style: normal; color: var(--teal-400); }
+  .sa .section-head p { color: #c3cde2; }
+  .eyebrow.teal-light { color: var(--teal-400); }
+  .eyebrow.teal-light::before { display: none; }
+  .eyebrow :global(svg) { width: 16px; height: 16px; }
+
+  .bento { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  .tile {
+    --mx: 50%; --my: 50%;
+    position: relative; overflow: hidden;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    background:
+      radial-gradient(420px circle at var(--mx) var(--my), rgb(255 255 255 / .07), transparent 45%),
+      linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .025));
+    border: 1px solid rgb(255 255 255 / .1);
+    transition: border-color .3s, transform .4s var(--ease-out);
+  }
+  .tile:hover { border-color: rgb(255 255 255 / .22); transform: translateY(-2px); }
+  .tile h3 { color: #fff; font-size: 1.125rem; margin-bottom: .4rem; }
+  .tile p { font-size: .9375rem; color: #b5c0d8; }
+  .tile.row { display: flex; gap: 1rem; align-items: flex-start; }
+  /* Phones: a swipeable row instead of a tall stack */
+  @media (max-width: 699px) {
+    .bento {
+      grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none;
+      overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1rem;
+      scroll-padding-inline: var(--gutter); scrollbar-width: none;
+    }
+    .bento::-webkit-scrollbar { display: none; }
+    .tile { scroll-snap-align: start; padding: 1.25rem; }
+    .tile.row { flex-direction: column; gap: 0; }
+    .tile.row .ic { margin-bottom: 1rem; }
+    .swipe { display: flex; }
+  }
+  .swipe { display: none; justify-content: center; gap: .4rem; align-items: center; font-size: .8125rem; color: #93a1bf; margin-top: .25rem; }
+  .ic {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; flex: none;
+    background: rgb(60 201 180 / .14); color: var(--teal-400); margin-bottom: 1rem;
+  }
+  .tile.row .ic { margin-bottom: 0; }
+  .ic :global(svg) { width: 20px; height: 20px; }
+  .ic.amber { background: rgb(247 211 145 / .15); color: var(--amber-200); }
+
+  .viz { margin-top: 1.25rem; }
+  .sugg { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .c {
+    display: inline-flex; gap: .45rem; align-items: baseline;
+    padding: .4rem .75rem; border-radius: 999px; font-size: .875rem; color: #fff; font-weight: 500;
+    background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14);
+  }
+  .c i { font-style: normal; font-size: .75rem; color: #93a1bf; }
+  .c.dx { background: rgb(60 201 180 / .12); border-color: rgb(60 201 180 / .3); }
+  .c code { font-size: .75rem; color: var(--teal-400); font-family: ui-monospace, monospace; }
+  :global(.js) .tile .c { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease-out), transform .6s var(--ease-spring); transition-delay: calc(.25s + var(--d) * 90ms); }
+  :global(.js) .tile.is-in .c { opacity: 1; transform: none; }
+
+  .kb .cmd {
+    display: flex; gap: .6rem; align-items: center;
+    padding: .7rem .9rem; border-radius: 12px; background: rgb(0 0 0 / .25); border: 1px solid rgb(255 255 255 / .14);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; font-size: .9375rem;
+  }
+  .kb .cmd :global(svg) { width: 18px; color: var(--teal-400); }
+  .kb .cmd b { color: var(--teal-400); font-weight: 600; }
+  .map { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .75rem; font-size: .8125rem; color: #b5c0d8; }
+  kbd {
+    display: inline-block; min-width: 2.4rem; text-align: center; margin-right: .35rem;
+    padding: .1rem .4rem; border-radius: 6px; font-family: ui-monospace, monospace; font-size: .8125rem;
+    background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .18); border-bottom-width: 2px; color: #fff;
+  }
+
+  .assure {
+    margin: 2.5rem auto 0; max-width: 40rem; text-align: center;
+    display: flex; gap: .6rem; justify-content: center; align-items: flex-start;
+    color: #dbe3f2; font-size: .9375rem;
+  }
+  .assure :global(svg) { width: 18px; flex: none; color: var(--teal-400); margin-top: 3px; }
+
+  @media (min-width: 700px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .tile.wide { grid-column: span 2; }
+  }
+  @media (min-width: 1100px) {
+    .bento { grid-template-columns: repeat(4, 1fr); }
+    .tile.wide { grid-column: span 2; }
+  }
+</style>
+
+<script>
+  // Soft spotlight that follows the pointer across the tiles.
+  const grid = document.querySelector<HTMLElement>('[data-spotlight]');
+  if (grid && window.matchMedia('(hover: hover)').matches) {
+    grid.addEventListener('pointermove', (e) => {
+      grid.querySelectorAll<HTMLElement>('.tile').forEach((t) => {
+        const r = t.getBoundingClientRect();
+        t.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        t.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+</script>

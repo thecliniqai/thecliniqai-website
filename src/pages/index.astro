@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import TrustStrip from '../components/home/TrustStrip.astro';
+import ClinicDay from '../components/home/ClinicDay.astro';
+import SmartAssist from '../components/home/SmartAssist.astro';
+import Prescription from '../components/home/Prescription.astro';
+import WhatsAppJourney from '../components/home/WhatsAppJourney.astro';
+import Features from '../components/home/Features.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Security from '../components/home/Security.astro';
+import Faq from '../components/home/Faq.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { site, priceLabel } from '../site.config';
+---
+
+<Base
+  title={`${site.name}: clinic software for independent clinics in India`}
+  description={`Appointments, patient records, prescriptions on your letterhead and WhatsApp messages to patients, in one app. ${priceLabel}/month + GST per clinic, unlimited staff, ${site.pricing.trialDays}-day free trial.`}
+  path="/"
+  faqSchema
+>
+  <Hero />
+  <TrustStrip />
+  <ClinicDay />
+  <SmartAssist />
+  <Prescription />
+  <WhatsAppJourney />
+  <Features />
+  <Pricing />
+  <Security />
+  <Faq />
+  <FinalCta />
+</Base>

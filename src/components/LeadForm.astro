@@ -1,0 +1,165 @@
+---
+import { ArrowRight, CircleCheck, CircleAlert } from '@lucide/astro';
+import { site } from '../site.config';
+
+interface Props { defaultTopic?: 'demo' | 'waitlist' | 'question' | 'support'; dark?: boolean }
+const { defaultTopic = 'demo', dark = false } = Astro.props;
+const topics = [
+  { v: 'demo', l: 'Book a demo' },
+  { v: 'waitlist', l: 'AI Receptionist waitlist' },
+  { v: 'question', l: 'A question about pricing or features' },
+  { v: 'support', l: 'Help with my account' },
+];
+---
+
+<form class:list={['lead', { dark }]} action="/api/lead" method="post" data-lead-form novalidate>
+  <div class="row two">
+    <div class="field">
+      <label for="lf-name">Your name <span aria-hidden="true">*</span></label>
+      <input id="lf-name" name="name" autocomplete="name" required maxlength="120" placeholder="Dr Ananya Mehta" />
+    </div>
+    <div class="field">
+      <label for="lf-clinic">Clinic name</label>
+      <input id="lf-clinic" name="clinic" autocomplete="organization" maxlength="160" placeholder="Sunrise Family Clinic" />
+    </div>
+  </div>
+  <div class="row two">
+    <div class="field">
+      <label for="lf-phone">Mobile (WhatsApp) <span aria-hidden="true">*</span></label>
+      <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="98XXXXXXXX" pattern="[0-9+\s\-]{10,20}" />
+    </div>
+    <div class="field">
+      <label for="lf-email">Email</label>
+      <input id="lf-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@clinic.in" />
+    </div>
+  </div>
+  <div class="row two">
+    <div class="field">
+      <label for="lf-city">City</label>
+      <input id="lf-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Pune" />
+    </div>
+    <div class="field">
+      <label for="lf-topic">I’m interested in</label>
+      <select id="lf-topic" name="topic">
+        {topics.map((t) => <option value={t.v} selected={t.v === defaultTopic}>{t.l}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="lf-msg">Anything we should know? <span class="opt">(optional)</span></label>
+    <textarea id="lf-msg" name="message" rows="3" maxlength="2000" placeholder="Speciality, number of doctors, best time to call…"></textarea>
+  </div>
+
+  <!-- Honeypot: humans never see or fill this -->
+  <div class="hp" aria-hidden="true">
+    <label for="lf-website">Website</label>
+    <input id="lf-website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="consent">
+    <input id="lf-consent" name="consent" type="checkbox" value="yes" required />
+    <label for="lf-consent">
+      Contact me about {site.name}. We use these details only to reply to you and arrange a demo, and store them in our CRM (Zoho).
+      See our <a href="/privacy#website-enquiries">privacy policy</a>.
+    </label>
+  </div>
+
+  <button class="btn btn-primary btn-block" type="submit">
+    <span data-label>Send</span><ArrowRight class="arrow" aria-hidden="true" />
+  </button>
+
+  <div class="status" role="status" aria-live="polite" data-status hidden>
+    <span class="ok"><CircleCheck aria-hidden="true" /></span>
+    <span class="err"><CircleAlert aria-hidden="true" /></span>
+    <p data-msg></p>
+  </div>
+</form>
+
+<style>
+  .lead { display: grid; gap: 1rem; }
+  .row.two { display: grid; gap: 1rem; }
+  @media (min-width: 560px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: .4rem; }
+  label { font-weight: 600; font-size: .9375rem; color: var(--navy-900); }
+  label span[aria-hidden] { color: var(--red-700); }
+  .opt { font-weight: 400; color: var(--text-muted); }
+  input:not([type='checkbox']), select, textarea {
+    width: 100%; min-height: 48px; padding: .7rem .9rem;
+    font: inherit; font-size: 1rem; color: var(--navy-900);
+    background: var(--white); border: 1.5px solid var(--border-strong); border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  input::placeholder, textarea::placeholder { color: #8a94a6; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 4px var(--blue-100); }
+  .was-validated :is(input, select, textarea):invalid { border-color: var(--red-700); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .consent { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+  .consent input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--blue-600); }
+  .consent label { font-weight: 400; font-size: .875rem; color: var(--text); line-height: 1.5; }
+  .was-validated .consent:has(input:invalid) { border-color: var(--red-700); background: #fff5f4; }
+
+  .status { display: flex; gap: .6rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 12px; font-size: .9375rem; }
+  .status :global(svg) { width: 20px; height: 20px; }
+  .status .ok, .status .err { display: none; }
+  .status[data-kind='ok'] { background: var(--teal-50); border: 1px solid var(--teal-100); color: var(--teal-700); }
+  .status[data-kind='ok'] .ok { display: block; }
+  .status[data-kind='err'] { background: #fff5f4; border: 1px solid #f5c2bd; color: var(--red-700); }
+  .status[data-kind='err'] .err { display: block; }
+  .status p { color: inherit; margin: 0; }
+
+  button[aria-busy='true'] { opacity: .75; pointer-events: none; }
+
+  .dark label, .dark .consent label { color: #fff; }
+  .dark .consent { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .15); }
+  .dark .consent label { color: #c9d3e6; }
+  .dark .consent a { color: #fff; }
+  .dark .opt { color: #9aa7c2; }
+</style>
+
+<script>
+  import { site } from '../site.config';
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    // Pre-select the topic from ?topic= in the URL
+    const t = new URLSearchParams(location.search).get('topic');
+    const sel = form.querySelector<HTMLSelectElement>('select[name="topic"]');
+    if (t && sel && [...sel.options].some((o) => o.value === t)) sel.value = t;
+
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const show = (kind: 'ok' | 'err', text: string) => {
+      status.hidden = false; status.dataset.kind = kind; msg.textContent = text;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) {
+        const first = form.querySelector<HTMLElement>(':invalid');
+        first?.focus();
+        show('err', first?.id === 'lf-consent'
+          ? 'Please tick the box so we can contact you.'
+          : 'Please fill in your name and a valid mobile number.');
+        return;
+      }
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), page: location.pathname }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        form.classList.remove('was-validated');
+        show('ok', 'Thank you. We have your details and will contact you within one working day.');
+      } catch {
+        show('err', `Sorry, that didn’t go through. Please email ${site.contact.supportEmail} or call ${site.contact.phone}.`);
+      } finally {
+        btn.removeAttribute('aria-busy');
+      }
+    });
+  });
+</script>

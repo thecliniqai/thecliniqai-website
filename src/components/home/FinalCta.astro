@@ -1,0 +1,44 @@
+---
+import LeadForm from '../LeadForm.astro';
+import { Clock, PhoneCall, Mail } from '@lucide/astro';
+import { site } from '../../site.config';
+---
+
+<section class="final section" id="demo">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="container grid">
+    <div class="copy" data-reveal>
+      <p class="eyebrow light">Book a demo</p>
+      <h2>See your clinic running on it in 20 minutes.</h2>
+      <p class="lede">Tell us a little about your clinic. We’ll call you on WhatsApp or phone, show you around, and help you set up.</p>
+      <ul>
+        <li><Clock aria-hidden="true" /> We reply within one working day</li>
+        <li><PhoneCall aria-hidden="true" /> <a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a></li>
+        <li><Mail aria-hidden="true" /> <a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a></li>
+      </ul>
+    </div>
+    <div class="panel" data-reveal="scale" style="--i:1">
+      <LeadForm defaultTopic="demo" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .final { background: var(--navy-900); color: #c3cde2; overflow: hidden; isolation: isolate; }
+  .bg {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(50% 60% at 0% 100%, rgb(15 143 125 / .35), transparent 70%),
+      radial-gradient(45% 60% at 100% 0%, rgb(36 107 206 / .45), transparent 70%);
+  }
+  .grid { display: grid; gap: 2.5rem; align-items: center; }
+  h2 { color: #fff; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem); }
+  .eyebrow.light { color: var(--teal-400); }
+  .lede { font-size: 1.125rem; margin: 1.1rem 0 1.75rem; }
+  ul { list-style: none; display: grid; gap: .7rem; }
+  li { display: flex; gap: .6rem; align-items: center; }
+  li :global(svg) { width: 18px; color: var(--teal-400); }
+  li a { color: #fff; }
+  .panel { background: var(--white); border-radius: var(--radius-xl); padding: clamp(1.25rem, 4vw, 2.25rem); box-shadow: var(--shadow-lg); }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1.1fr; gap: 5rem; } }
+</style>

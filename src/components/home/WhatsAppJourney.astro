@@ -1,0 +1,157 @@
+---
+import { Link2, CalendarCheck, Repeat, Lock, MessageCircle } from '@lucide/astro';
+const templates = [
+  'Appointment booked', 'Rescheduled', 'Cancelled', 'Reminder', 'Follow-up due', 'Vaccine due',
+  'Balance due', 'Prescription ready', 'Lab report', 'Referral', 'Receipt', 'Documents',
+];
+---
+
+<section class="section bg-white wa" id="whatsapp">
+  <div class="container grid">
+    <div class="copy">
+      <header data-reveal>
+        <p class="eyebrow teal">WhatsApp-first</p>
+        <h2>Your patients already use WhatsApp. Now your clinic does too.</h2>
+        <p class="lede">Messages go out automatically at the right moment, from booking to the receipt. Patients answer with one tap, and nobody has to call the clinic.</p>
+      </header>
+      <ul class="points" data-stagger>
+        <li data-reveal><span class="icon-tile teal"><CalendarCheck /></span><div><h3>Confirm with one tap</h3><p>Every booking message has a Confirm button, so you know who is coming.</p></div></li>
+        <li data-reveal><span class="icon-tile teal"><Repeat /></span><div><h3>Patients reschedule themselves</h3><p>A self-reschedule link in the reminder. No phone calls, no back and forth.</p></div></li>
+        <li data-reveal><span class="icon-tile teal"><Link2 /></span><div><h3>Secure links that expire</h3><p>Prescriptions, receipts and lab reports open from a secure link. No app, no login.</p></div></li>
+      </ul>
+      <div class="tpl" data-reveal>
+        <p><b>12 ready messages</b>, approved by Meta, from booking to receipt<span class="colon">:</span></p>
+        <ul>{templates.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="chat-wrap" data-reveal="scale">
+      <div class="chat" data-chat role="img" aria-label="Illustration of messages a patient receives: an appointment booking with Confirm and Reschedule buttons, the patient confirming, a reminder with a reschedule link, and the prescription as a secure link.">
+        <div class="chat-hd" aria-hidden="true">
+          <span class="av">SF</span>
+          <div><b>Sunrise Family Clinic</b><span>Clinic messages</span></div>
+        </div>
+        <div class="msgs" aria-hidden="true">
+          <div class="day">Today</div>
+          <div class="m in" data-m>
+            <p>Hi Sana, your appointment with <b>Dr Ananya Mehta</b> is booked for <b>Wed, 23 Dec at 10:30 AM</b>.</p>
+            <div class="btns"><span class="b primary" data-tap>Confirm</span><span class="b">Reschedule</span></div>
+            <time>9:12 AM</time>
+          </div>
+          <div class="m out" data-m><p>Confirm</p><time>9:13 AM</time></div>
+          <div class="m in" data-m>
+            <p>Reminder: see you tomorrow at 10:30 AM. Need another time?</p>
+            <span class="lnk"><Repeat /> Choose a new slot</span>
+            <time>Tue 6:00 PM</time>
+          </div>
+          <div class="m in" data-m>
+            <p>Your prescription from Dr Ananya Mehta is ready.</p>
+            <span class="lnk"><Lock /> View prescription (secure link)</span>
+            <time>Wed 10:52 AM</time>
+          </div>
+          <div class="typing" data-typing><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <p class="illustrative"><MessageCircle aria-hidden="true" /> Sent on WhatsApp. Illustration with made-up details.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 3rem; align-items: center; }
+  .copy h2 { font-size: clamp(1.85rem, 1.3rem + 2.2vw, 3rem); }
+  .lede { font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin-top: 1rem; }
+  .points { list-style: none; display: grid; gap: 1.25rem; margin: 2rem 0; }
+  .points li { display: flex; gap: 1rem; align-items: flex-start; }
+  .points h3 { font-size: 1.0625rem; margin-bottom: .2rem; }
+  .points p { font-size: .9375rem; }
+  .tpl { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.1rem 1.25rem; }
+  .tpl p { font-size: .9375rem; margin-bottom: .7rem; }
+  .tpl b { color: var(--navy-900); }
+  @media (max-width: 559px) { .colon { display: none; } }
+  .tpl ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+  @media (max-width: 559px) { .tpl ul { display: none; } .tpl p { margin: 0; } }
+  .tpl li { font-size: .8125rem; padding: .25rem .65rem; border-radius: 999px; background: var(--white); border: 1px solid var(--border); color: var(--navy-900); }
+
+  .chat-wrap { display: grid; justify-items: center; gap: .9rem; }
+  .chat-wrap .illustrative :global(svg) { width: 14px; }
+  .chat {
+    width: min(380px, 100%);
+    border-radius: 28px; overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  .chat-hd { display: flex; gap: .7rem; align-items: center; padding: .9rem 1rem; background: var(--navy-900); color: #b9c5dd; font-size: .75rem; }
+  .chat-hd b { display: block; color: #fff; font-family: var(--font-head); font-size: .9375rem; }
+  .av { width: 36px; height: 36px; border-radius: 50%; background: var(--teal-600); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .8125rem; font-family: var(--font-head); }
+  .msgs { padding: 1rem .9rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; min-height: 470px; font-size: .875rem; }
+  .day { align-self: center; font-size: .6875rem; font-weight: 600; color: var(--text-muted); background: var(--white); padding: .2rem .6rem; border-radius: 999px; }
+  .m { max-width: 86%; padding: .6rem .8rem .45rem; border-radius: 16px; position: relative; line-height: 1.45; }
+  .m p { margin: 0 0 .35rem; color: var(--navy-900); }
+  .m b { font-weight: 600; }
+  .m time { display: block; text-align: right; font-size: .625rem; color: var(--text-muted); }
+  .m.in { align-self: flex-start; background: var(--white); border-bottom-left-radius: 6px; box-shadow: var(--shadow-xs); }
+  .m.out { align-self: flex-end; background: var(--blue-600); border-bottom-right-radius: 6px; }
+  .m.out p, .m.out time { color: #fff; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .5rem 0 .4rem; }
+  .b { text-align: center; padding: .45rem; border-radius: 10px; border: 1px solid var(--border-strong); font-weight: 600; color: var(--blue-700); font-size: .8125rem; transition: transform .2s var(--ease-out), background-color .2s, color .2s; }
+  .b.primary { background: var(--blue-50); border-color: var(--blue-200); }
+  .b.tapped { transform: scale(.94); background: var(--blue-600); color: #fff; }
+  .lnk { display: inline-flex; gap: .35rem; align-items: center; color: var(--blue-700); font-weight: 600; font-size: .8125rem; margin-bottom: .2rem; text-decoration: underline; text-underline-offset: 2px; }
+  .lnk :global(svg) { width: 13px; }
+
+  .typing { align-self: flex-start; display: none; gap: 4px; padding: .7rem .85rem; background: var(--white); border-radius: 16px; box-shadow: var(--shadow-xs); }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); animation: bounce 1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .typing.show { display: inline-flex; }
+
+  :global(.js) .m { opacity: 0; transform: translateY(12px) scale(.96); transform-origin: left bottom; transition: opacity .45s var(--ease-out), transform .55s var(--ease-spring); }
+  :global(.js) .m.out { transform-origin: right bottom; }
+  :global(.js) .m.show { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .m { opacity: 1; transform: none; }
+  }
+
+  @media (min-width: 1000px) {
+    .grid { grid-template-columns: 1.05fr 1fr; gap: 5rem; }
+  }
+</style>
+
+<script>
+  const chat = document.querySelector<HTMLElement>('[data-chat]');
+  if (chat) {
+    const msgs = [...chat.querySelectorAll<HTMLElement>('[data-m]')];
+    const typing = chat.querySelector<HTMLElement>('[data-typing]')!;
+    const tap = chat.querySelector<HTMLElement>('[data-tap]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const play = async () => {
+      for (let i = 0; i < msgs.length; i++) {
+        const m = msgs[i];
+        if (m.classList.contains('in')) {
+          typing.classList.add('show');
+          m.before(typing);
+          await wait(900);
+          typing.classList.remove('show');
+        } else {
+          tap.classList.add('tapped');
+          await wait(350);
+          tap.classList.remove('tapped');
+        }
+        m.classList.add('show');
+        await wait(m.classList.contains('in') ? 900 : 600);
+      }
+    };
+    if (reduce) msgs.forEach((m) => m.classList.add('show'));
+    else {
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { io.disconnect(); play(); }
+      }, { threshold: 0.35 });
+      io.observe(chat);
+    }
+  }
+</script>

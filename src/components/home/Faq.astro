@@ -1,0 +1,49 @@
+---
+import { Plus } from '@lucide/astro';
+import { faqs, site } from '../../site.config';
+---
+
+<section class="section bg-white" id="faq">
+  <div class="container-narrow">
+    <header class="section-head center" data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions doctors ask us.</h2>
+      <p>Something else? Email <a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a> or call <a href={`tel:${site.contact.phoneE164}`}>{site.contact.phone}</a>.</p>
+    </header>
+    <div class="list" data-stagger>
+      {faqs.map((f, i) => (
+        <details data-reveal name="faq">
+          <summary><span>{f.q}</span><Plus aria-hidden="true" /></summary>
+          <div class="a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .list { display: grid; gap: .75rem; }
+  details {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    transition: background-color .3s, border-color .3s, box-shadow .3s;
+  }
+  details[open] { background: var(--white); border-color: var(--blue-100); box-shadow: var(--shadow-md); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem; min-height: 56px;
+    font-family: var(--font-head); font-weight: 700; color: var(--navy-900); font-size: 1.0625rem; line-height: 1.35;
+    border-radius: var(--radius-md);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { width: 20px; height: 20px; flex: none; color: var(--blue-600); transition: transform .4s var(--ease-out); }
+  details[open] summary :global(svg) { transform: rotate(135deg); }
+  .a { padding: 0 1.25rem 1.25rem; color: var(--text); }
+
+  /* Smooth open/close where supported */
+  details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+</style>

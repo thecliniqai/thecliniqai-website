@@ -1,0 +1,45 @@
+---
+import { MapPin, Layers, FileCheck2, Download, KeyRound, Scale } from '@lucide/astro';
+import { site } from '../../site.config';
+const items = [
+  { icon: MapPin, title: `Hosted in ${site.company.hosting}`, text: 'Your clinic’s data is stored in India.' },
+  { icon: Layers, title: 'Each clinic kept separate', text: 'Every clinic’s data is isolated from every other clinic’s.' },
+  { icon: FileCheck2, title: 'Patient consent recorded', text: 'Consent is captured and stored, as the DPDP Act expects.' },
+  { icon: KeyRound, title: 'The right access for each role', text: 'Role-based access, and a password check before sensitive actions.' },
+  { icon: Download, title: 'Take your data anytime', text: 'The owner can download all clinic data whenever they like.' },
+  { icon: Scale, title: 'A named Grievance Officer', text: `${site.contact.grievanceOfficer}, at ${site.contact.grievanceEmail}.` },
+];
+---
+
+<section class="section bg-surface-2" id="security">
+  <div class="container grid">
+    <header class="section-head" data-reveal>
+      <p class="eyebrow teal">Security and privacy</p>
+      <h2>Built for DPDP. Your data stays yours.</h2>
+      <p>Your patients trust you with their health information. We never sell or share it, and we built the product to protect it.</p>
+      <a class="more" href="/privacy">Read our privacy policy →</a>
+    </header>
+    <ul class="list" data-stagger>
+      {items.map(({ icon: Icon, title, text }) => (
+        <li data-reveal>
+          <span class="icon-tile teal"><Icon aria-hidden="true" /></span>
+          <div><h3>{title}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 1rem; }
+  .more { font-weight: 600; display: inline-block; margin-top: 1.25rem; }
+  .list { list-style: none; display: grid; gap: 1rem; }
+  .list li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .list h3 { font-size: 1rem; margin-bottom: .2rem; }
+  .list p { font-size: .9375rem; }
+  @media (min-width: 700px) { .list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: .85fr 1.4fr; gap: 4rem; align-items: start; }
+    .section-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>
