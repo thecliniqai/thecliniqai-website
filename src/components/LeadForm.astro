@@ -16,7 +16,8 @@ const topics = [
   <div class="row two">
     <div class="field">
       <label for="lf-name">Your name <span aria-hidden="true">*</span></label>
-      <input id="lf-name" name="name" autocomplete="name" required maxlength="120" placeholder="Dr Ananya Mehta" />
+      <input id="lf-name" name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Dr Ananya Mehta" aria-describedby="lf-name-err" />
+      <p class="ferr" id="lf-name-err" data-err-for="lf-name"></p>
     </div>
     <div class="field">
       <label for="lf-clinic">Clinic name</label>
@@ -26,11 +27,16 @@ const topics = [
   <div class="row two">
     <div class="field">
       <label for="lf-phone">Mobile (WhatsApp) <span aria-hidden="true">*</span></label>
-      <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="98XXXXXXXX" pattern="[0-9+\s\-]{10,20}" />
+      <div class="phone-wrap">
+        <span class="cc" aria-hidden="true">+91</span>
+        <input id="lf-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" placeholder="98765 43210" pattern="[6-9][0-9]{9}" aria-describedby="lf-phone-err" data-phone />
+      </div>
+      <p class="ferr" id="lf-phone-err" data-err-for="lf-phone"></p>
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@clinic.in" />
+      <input id="lf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@clinic.in" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" aria-describedby="lf-email-err" />
+      <p class="ferr" id="lf-email-err" data-err-for="lf-email"></p>
     </div>
   </div>
   <div class="row two">
@@ -58,10 +64,7 @@ const topics = [
 
   <div class="consent">
     <input id="lf-consent" name="consent" type="checkbox" value="yes" required />
-    <label for="lf-consent">
-      Contact me about {site.name}. We use these details only to reply to you and arrange a demo, and store them in our CRM (Zoho).
-      See our <a href="/privacy#website-enquiries">privacy policy</a>.
-    </label>
+    <label for="lf-consent">Yes, you can contact me about {site.name}. We will never spam you.</label>
   </div>
 
   <button class="btn btn-primary btn-block" type="submit">
@@ -93,6 +96,12 @@ const topics = [
   input::placeholder, textarea::placeholder { color: #8a94a6; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 4px var(--blue-100); }
   .was-validated :is(input, select, textarea):invalid { border-color: var(--red-700); }
+  .phone-wrap { display: flex; align-items: stretch; }
+  .cc { display: grid; place-items: center; padding: 0 .85rem; border: 1.5px solid var(--border-strong); border-right: 0; border-radius: 12px 0 0 12px; background: var(--surface-2); color: var(--navy-900); font-weight: 600; }
+  .phone-wrap input { border-radius: 0 12px 12px 0 !important; letter-spacing: .03em; }
+  .ferr { margin: 0; font-size: .8125rem; color: var(--red-700); min-height: 0; }
+  .ferr:empty { display: none; }
+  .dark .ferr { color: #ffb4ab; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .consent { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
@@ -133,17 +142,67 @@ const topics = [
       status.hidden = false; status.dataset.kind = kind; msg.textContent = text;
     };
 
+    // Mobile: digits only, max 10. Accepts pasted "+91 98765-43210" or "098765..." too.
+    const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
+    phone.addEventListener('input', () => {
+      // Drop a typed or pasted country code (+91 / 0091) or trunk 0, then keep 10 digits.
+      if (/^\s*\+\s*9?$/.test(phone.value)) return; // still typing "+91"
+      let d = phone.value.trim().replace(/^(\+|00)\s*91/, '').replace(/\D/g, '');
+      if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+      if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+      phone.value = d.slice(0, 10);
+    });
+
+    const messages: Record<string, (el: HTMLInputElement) => string> = {
+      'lf-name': (el) => (el.value.trim().length < 2 ? 'Please enter your name.' : ''),
+      'lf-phone': (el) =>
+        !el.value ? 'Please enter your mobile number.'
+        : !/^[6-9]\d{9}$/.test(el.value) ? 'Enter a valid 10-digit Indian mobile number, starting with 6, 7, 8 or 9.'
+        : '',
+      'lf-email': (el) =>
+        el.value && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(el.value.trim()) ? 'Enter a valid email address, like name@clinic.in.' : '',
+    };
+    const check = (el: HTMLInputElement) => {
+      const m = messages[el.id]?.(el) ?? '';
+      el.setCustomValidity(m);
+      el.setAttribute('aria-invalid', String(!!m));
+      const out = form.querySelector<HTMLElement>(`[data-err-for="${el.id}"]`);
+      if (out) out.textContent = m;
+      return !m;
+    };
+    // If a field loses focus because the user is tapping something (e.g. Send),
+    // wait until the tap finishes before showing its error. Otherwise the error
+    // pushes the button down and the tap misses it.
+    let pointerDown = false;
+    const pending = new Set<HTMLInputElement>();
+    form.addEventListener('pointerdown', () => { pointerDown = true; }, true);
+    window.addEventListener('pointerup', () => {
+      setTimeout(() => { pointerDown = false; pending.forEach((el) => el.value && check(el)); pending.clear(); }, 0);
+    }, true);
+
+    Object.keys(messages).forEach((id) => {
+      const el = form.querySelector<HTMLInputElement>('#' + id)!;
+      // Validate when leaving a field, then live once it has been flagged.
+      el.addEventListener('blur', () => {
+        if (!el.value) return;
+        if (pointerDown) pending.add(el); else check(el);
+      });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       form.classList.add('was-validated');
+      Object.keys(messages).forEach((id) => check(form.querySelector<HTMLInputElement>('#' + id)!));
       if (!form.checkValidity()) {
         const first = form.querySelector<HTMLElement>(':invalid');
         first?.focus();
         show('err', first?.id === 'lf-consent'
           ? 'Please tick the box so we can contact you.'
-          : 'Please fill in your name and a valid mobile number.');
+          : 'Please check the highlighted fields.');
         return;
       }
+      status.hidden = true;
       btn.setAttribute('aria-busy', 'true');
       try {
         const res = await fetch(form.action, {
